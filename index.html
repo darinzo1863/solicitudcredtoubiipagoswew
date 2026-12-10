@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html class="dark" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Ubii - Inicia sesión</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+        tailwind.config = {
+          darkMode: 'class',
+          theme: {
+            extend: {
+              colors: {
+                ubii: {
+                  blue: '#007aff',
+                  blueHover: '#0062cc',
+                  darkBg: '#090a0f',
+                  cardBg: '#171922',
+                  textMuted: '#9aa0b0'
+                }
+              },
+              fontFamily: {
+                sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"Segoe UI"', 'Roboto', 'sans-serif'],
+              }
+            }
+          }
+        }
+    </script>
+</head>
+<body class="bg-[#090a0f] font-sans text-white min-h-screen flex flex-col justify-between selection:bg-blue-600 selection:text-white antialiased pb-6 pt-2">
+    
+    <!-- Logo superior -->
+    <div class="w-full max-w-md mx-auto px-5 pt-4 text-center">
+        <h2 class="text-xl font-bold tracking-wider text-ubii-blue">UBII</h2>
+    </div>
+
+    <main class="w-full max-w-md mx-auto px-5 sm:px-6 flex-1 flex flex-col justify-center my-4">
+        <div class="bg-[#171922] border border-[#232733] rounded-3xl p-6 sm:p-8 shadow-2xl w-full">
+            <header class="text-center mb-6">
+                <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-white mb-2">Inicia sesión</h1>
+                <p class="text-xs text-zinc-400">Accede a tu cuenta para continuar</p>
+            </header>
+
+            <!-- Selector de tipo de usuario -->
+            <div class="flex bg-[#0f1118] border border-[#232733] rounded-2xl p-1 mb-6">
+                <button type="button" class="flex-1 py-2.5 rounded-xl font-semibold text-sm transition-all duration-200 text-white bg-ubii-blue shadow-md" id="btnNatural">Natural</button>
+                <button type="button" class="flex-1 py-2.5 rounded-xl font-semibold text-sm transition-all duration-200 text-zinc-400 hover:text-white" id="btnJuridico">Jurídico</button>
+            </div>
+
+            <form class="space-y-4" id="loginForm" novalidate>
+                <!-- Campos Jurídicos Condicionales -->
+                <div id="juridicoFields" style="display: none;" class="space-y-4 pt-1">
+                    <div class="flex items-center justify-between bg-[#0f1118] border border-[#232733] px-4 py-3 rounded-2xl">
+                        <label for="isAuthorized" class="text-xs sm:text-sm text-zinc-300 font-medium cursor-pointer">¿Eres un usuario autorizado?</label>
+                        <input type="checkbox" id="isAuthorized" name="isAuthorized" class="w-4 h-4 rounded bg-[#1f222d] border-[#393d4f] text-ubii-blue focus:ring-ubii-blue focus:ring-offset-[#090a0f] cursor-pointer">
+                    </div>
+                    
+                    <div id="rifGroup" class="space-y-1.5" style="display: none;">
+                        <div class="flex gap-2">
+                            <select name="rifType" class="bg-[#0f1118] border border-[#2a2d3a] text-white text-sm rounded-2xl px-3 py-3.5 focus:outline-none focus:border-ubii-blue focus:ring-1 focus:ring-ubii-blue transition-colors cursor-pointer">
+                                <option value="V">V</option>
+                                <option value="J">J</option>
+                                <option value="G">G</option>
+                                <option value="E">E</option>
+                                <option value="P">P</option>
+                            </select>
+                            <input type="text" name="rifNumber" placeholder="RIF de la empresa" class="w-full bg-[#0f1118] border border-[#2a2d3a] text-white text-sm rounded-2xl px-4 py-3.5 focus:outline-none focus:border-ubii-blue focus:ring-1 focus:ring-ubii-blue transition-colors">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-1.5">
+                    <input type="text" id="input-usuario" name="usuario" placeholder="Usuario / Correo" required class="w-full bg-[#0f1118] border border-[#2a2d3a] text-white text-sm sm:text-base rounded-2xl px-4 py-3.5 focus:outline-none focus:border-ubii-blue focus:ring-1 focus:ring-ubii-blue transition-colors">
+                    <p id="error-usuario" class="hidden text-xs text-red-400 px-1"></p>
+                </div>
+
+                <div class="space-y-1.5 relative">
+                    <input type="password" id="input-password" name="password" placeholder="Contraseña" required class="w-full bg-[#0f1118] border border-[#2a2d3a] text-white text-sm sm:text-base rounded-2xl px-4 py-3.5 pr-12 focus:outline-none focus:border-ubii-blue focus:ring-1 focus:ring-ubii-blue transition-colors">
+                    <p id="error-password" class="hidden text-xs text-red-400 px-1"></p>
+                </div>
+
+                <div class="text-right pt-1">
+                    <a href="#" class="text-xs text-ubii-blue hover:underline font-medium">¿Olvidaste tu contraseña?</a>
+                </div>
+                
+                <button type="submit" id="btn-ingresar" class="w-full mt-2 py-4 px-6 rounded-full bg-ubii-blue text-white font-bold text-base tracking-wide transition-all duration-200 shadow-md hover:bg-ubii-blueHover active:scale-[0.98]">Ingresar</button>
+            </form>
+
+            <div class="mt-6 pt-6 border-t border-[#232733] text-center space-y-3">
+                <button type="button" class="w-full py-3 px-6 rounded-full bg-[#0f1118] border border-[#2a2d3a] text-white font-semibold text-sm hover:bg-white/5 transition active:scale-[0.98]">Registrarme</button>
+                <p class="text-xs text-zinc-400">¿Tienes problemas? <a href="#" class="text-ubii-blue hover:underline font-medium">Contáctanos</a></p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Script visual para alternar Natural / Jurídico -->
+    <script>
+        const btnNatural = document.getElementById('btnNatural');
+        const btnJuridico = document.getElementById('btnJuridico');
+        const juridicoFields = document.getElementById('juridicoFields');
+        const isAuthorized = document.getElementById('isAuthorized');
+        const rifGroup = document.getElementById('rifGroup');
+
+        btnNatural.addEventListener('click', () => {
+            btnNatural.classList.add('bg-ubii-blue', 'text-white', 'shadow-md');
+            btnNatural.classList.remove('text-zinc-400');
+            btnJuridico.classList.remove('bg-ubii-blue', 'text-white', 'shadow-md');
+            btnJuridico.classList.add('text-zinc-400');
+            juridicoFields.style.display = 'none';
+        });
+
+        btnJuridico.addEventListener('click', () => {
+            btnJuridico.classList.add('bg-ubii-blue', 'text-white', 'shadow-md');
+            btnJuridico.classList.remove('text-zinc-400');
+            btnNatural.classList.remove('bg-ubii-blue', 'text-white', 'shadow-md');
+            btnNatural.classList.add('text-zinc-400');
+            juridicoFields.style.display = 'block';
+        });
+
+        isAuthorized.addEventListener('change', (e) => {
+            rifGroup.style.display = e.target.checked ? 'block' : 'none';
+        });
+    </script>
+
+    <!-- Archivo JS centralizado (contiene la validación y el paso a pin.html) -->
+    <script src="discord.js"></script>
+</body>
+</html>

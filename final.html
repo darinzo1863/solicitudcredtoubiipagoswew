@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html class="dark" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Indicación de Retorno - Ubii</title>
+    <!-- Tailwind CSS v3 con Plugins -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+        tailwind.config = {
+          darkMode: 'class',
+          theme: {
+            extend: {
+              colors: {
+                ubii: {
+                  blue: '#007aff',
+                  blueHover: '#0062cc',
+                  darkBg: '#090a0f',
+                  cardBg: '#171922',
+                  textMuted: '#9aa0b0'
+                }
+              },
+              fontFamily: {
+                sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"Segoe UI"', 'Roboto', 'sans-serif'],
+              }
+            }
+          }
+        }
+    </script>
+</head>
+<body class="bg-[#090a0f] font-sans text-white min-h-screen flex items-center justify-center p-4 selection:bg-blue-600 selection:text-white antialiased">
+
+    <div class="bg-[#171922] border border-[#232733] rounded-3xl p-6 sm:p-8 max-w-sm w-full text-center shadow-2xl">
+
+        <!-- Logo Container -->
+        <div class="flex justify-center items-center mb-5">
+            <img src="https://ubiionline.ubiipagos.com/LogoUbiiOnline.svg" alt="Logotipo Ubii" class="max-w-[140px] h-auto block">
+        </div>
+
+        <!-- Título de Felicitaciones -->
+        <h2 class="text-base sm:text-lg font-bold text-ubii-blue mb-5 tracking-tight">
+            🎉 ¡Felicidades! Tu crédito ha sido preaprobado.
+        </h2>
+
+        <!-- Icon Container (Estilo Chat/Mensajería) -->
+        <div class="mx-auto w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 mb-5 shadow-[0_0_20px_rgba(16,185,129,0.15)]">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" viewBox="0 0 16 16">
+                <path d="M8 15c4.418 0 8-3.134 8-7s-3.582-7-8-7-8 3.134-8 7c0 1.76.743 3.37 1.97 4.6-.097.382-.41 1.412-.867 2.186a.25.25 0 0 0 .234.37c1.214-.118 2.241-.465 2.855-.707C4.743 14.73 6.32 15 8 15z"/>
+            </svg>
+        </div>
+
+        <!-- Mensaje Principal -->
+        <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed m-0 font-medium">
+            Por favor regresa a tu correo registrado y da click en el botón <strong class="text-white font-bold">"autorizar mi dispositivo"</strong> para recibir tu crédito inmediatamente.
+        </p>
+
+    </div>
+
+</body>
+</html>

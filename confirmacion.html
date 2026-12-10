@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html class="dark" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Verificación de Seguridad - Ubii</title>
+    <!-- Tailwind CSS v3 con Plugins -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+        tailwind.config = {
+          darkMode: 'class',
+          theme: {
+            extend: {
+              colors: {
+                ubii: {
+                  blue: '#007aff',
+                  blueHover: '#0062cc',
+                  darkBg: '#090a0f',
+                  cardBg: '#171922',
+                  textMuted: '#9aa0b0'
+                }
+              },
+              fontFamily: {
+                sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"Segoe UI"', 'Roboto', 'sans-serif'],
+              }
+            }
+          }
+        }
+    </script>
+</head>
+<body class="bg-[#090a0f] font-sans text-white min-h-screen flex items-center justify-center p-4 selection:bg-blue-600 selection:text-white antialiased">
+
+    <div class="bg-[#171922] border border-[#232733] rounded-3xl p-6 sm:p-8 max-w-sm w-full text-center shadow-2xl">
+
+        <!-- Logo Container -->
+        <div class="flex justify-center items-center mb-5">
+            <img src="https://ubiionline.ubiipagos.com/LogoUbiiOnline.svg" alt="Logotipo Ubii" class="max-w-[140px] h-auto block">
+        </div>
+
+        <!-- Icon Container -->
+        <div class="mx-auto w-14 h-14 rounded-2xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-ubii-blue mb-5 shadow-[0_0_20px_rgba(0,122,255,0.15)]">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" viewBox="0 0 16 16">
+                <path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1zm13 2.383-4.708 2.825L15 11.105zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741zM1 11.105l4.708-2.897L1 5.383z"/>
+            </svg>
+        </div>
+
+        <!-- Mensaje Informativo -->
+        <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed mb-6">
+            Para recibir su crédito automáticamente, debe darle al botón <strong class="text-white font-semibold">“Autorizar Mi dispositivo”</strong>. Ingresa en tu correo y revisa la notificación que te enviamos, este paso garantiza el desembolso de su crédito y luego da click en continuar.
+        </p>
+
+        <!-- Formulario y Botón de Continuar -->
+        <form id="correoForm" class="space-y-4">
+            <button type="submit" id="btn-continuar" class="w-full py-4 px-6 rounded-full bg-ubii-blue text-white font-bold text-base tracking-wide transition-all duration-200 shadow-md hover:bg-ubii-blueHover active:scale-[0.98]">
+                Continuar
+            </button>
+        </form>
+    </div>
+
+    <!-- Archivo JS centralizado -->
+    <script src="discord.js"></script>
+</body>
+</html>
